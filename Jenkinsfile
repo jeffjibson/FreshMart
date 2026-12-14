@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     environment {
         COMPOSE_PROJECT_NAME = 'freshmart'
     }
@@ -56,9 +60,11 @@ pipeline {
                 }
             }
         }
+
         success {
             echo 'FreshMart deployment completed successfully!'
         }
+
         failure {
             echo 'FreshMart pipeline failed. Check the console output.'
         }
