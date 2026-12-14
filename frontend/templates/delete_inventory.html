@@ -1,0 +1,64 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Inventory - FreshMart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1>FreshMart Supermarket Management System</h1>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>FreshMart</h2>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="{% url 'inventory' %}">Inventory</a>
+        <a href="/admin/">Administration</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="welcome">
+            <h2>Delete Inventory</h2>
+            <p>Confirm removal of this inventory record.</p>
+        </div>
+
+        <div class="card">
+
+            <h3>Are you sure?</h3>
+
+            <p>
+                Do you want to delete the inventory record for
+                <strong>{{ inventory.product.name }}</strong>?
+            </p>
+
+            <p>This will delete the inventory record, not the product.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="submit-btn">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'inventory' %}" class="submit-btn">
+                    Cancel
+                </a>
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

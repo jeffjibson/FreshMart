@@ -1,0 +1,114 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Create Sale</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>FreshMart Supermarket</h1>
+    </header>
+
+    <main class="main-content">
+        <h2>Create New Sale / POS</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <h3>Customer and Payment</h3>
+
+            <div class="form-group">
+                <label>Customer:</label>
+                {{ form.customer }}
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method:</label>
+                {{ form.payment_method }}
+            </div>
+
+            <hr>
+
+            <h3>Select Products</h3>
+
+            <div id="product-container">
+                <div class="product-row">
+                    <label>Product:</label>
+                    <select name="product" required>
+                        <option value="">-- Select Product --</option>
+                        {% for product in products %}
+                            <option value="{{ product.id }}">
+                                {{ product.name }} - {{ product.price }} RWF
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <label>Quantity:</label>
+                    <input type="number" name="quantity" min="1"
+                           value="1" required>
+                </div>
+            </div>
+
+            <br>
+
+            <button type="button" onclick="addProductRow()">
+                + Add Another Product
+            </button>
+
+            <br><br>
+
+            <button type="submit">Complete Sale</button>
+
+            <a href="{% url 'sales' %}">Cancel</a>
+        </form>
+    </main>
+
+</div>
+
+<script>
+function addProductRow() {
+    const container = document.getElementById('product-container');
+
+    const row = document.createElement('div');
+    row.className = 'product-row';
+
+    row.innerHTML = `
+        <hr>
+        <label>Product:</label>
+        <select name="product" required>
+            <option value="">-- Select Product --</option>
+            {% for product in products %}
+                <option value="{{ product.id }}">
+                    {{ product.name }} - {{ product.price }} RWF
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Quantity:</label>
+        <input type="number" name="quantity" min="1"
+               value="1" required>
+
+        <button type="button" onclick="this.parentElement.remove()">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(row);
+}
+</script>
+
+</body>
+</html>

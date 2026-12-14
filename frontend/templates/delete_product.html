@@ -1,0 +1,68 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Product - FreshMart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <h1>FreshMart Supermarket Management System</h1>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>FreshMart</h2>
+            <a href="/">Dashboard</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="#">Inventory</a>
+            <a href="#">Suppliers</a>
+            <a href="#">Customers</a>
+            <a href="#">Sales / POS</a>
+            <a href="#">Reports</a>
+            <a href="/admin/">Administration</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="welcome">
+                <h2>Delete Product</h2>
+                <p>Confirm product deletion.</p>
+            </div>
+
+            <div class="card">
+
+                <h3>Are you sure?</h3>
+
+                <p>
+                    Do you want to delete
+                    <strong>{{ product.name }}</strong>?
+                </p>
+
+                <p>This action cannot be undone.</p>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="submit-btn">
+                        Yes, Delete
+                    </button>
+
+                    <a href="{% url 'products' %}" class="submit-btn">
+                        Cancel
+                    </a>
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

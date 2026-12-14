@@ -1,0 +1,147 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FreshMart - Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>FreshMart Supermarket Management System</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>FreshMart</h2>
+
+            <a href="/">Dashboard</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="{% url 'inventory' %}">Inventory</a>
+           <a href="{% url 'suppliers' %}">Suppliers</a>
+            <a href="{% url 'customers' %}">Customers</a>
+            <a href="{% url 'sales' %}">Sales / POS</a>
+           <a href="{% url 'reports' %}">Reports</a>
+            <a href="/admin/">Administration</a>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- WELCOME SECTION -->
+            <div class="welcome">
+                <h2>Welcome to FreshMart</h2>
+                <p>Manage your supermarket operations from one place.</p>
+            </div>
+
+            <!-- DASHBOARD CARDS -->
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p>{{ total_products }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Customers</h3>
+                    <p>{{ total_customers }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Suppliers</h3>
+                    <p>{{ total_suppliers }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Today's Sales</h3>
+                    <p>{{ today_sales }} RWF</p>
+                </div>
+
+            </div>
+
+            <!-- RECENT PRODUCTS -->
+            <div class="card" style="margin-top: 30px;">
+
+                <h3>Recent Products</h3>
+                <p>Latest products added to FreshMart.</p>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Barcode</th>
+                                <th>Price (RWF)</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for product in products %}
+
+                            <tr>
+                                <td>{{ product.name }}</td>
+                                <td>{{ product.barcode }}</td>
+                                <td>{{ product.price }}</td>
+                                <td>{{ product.quantity }}</td>
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="4">No products available.</td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <br>
+
+                <a href="{% url 'products' %}" class="submit-btn">
+                    View All Products
+                </a>
+
+            </div>
+
+            <!-- SYSTEM MODULES -->
+            <div class="modules">
+
+                <h2>System Modules</h2>
+
+                <ul>
+                    <li>Products Management</li>
+                    <li>Inventory Management</li>
+                    <li>Supplier Management</li>
+                    <li>Customer Management</li>
+                    <li>Point of Sale (POS)</li>
+                    <li>Daily Sales Reports</li>
+                </ul>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

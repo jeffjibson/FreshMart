@@ -1,0 +1,74 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Sale Details</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>FreshMart Supermarket</h1>
+    </header>
+
+    <main class="main-content">
+        <h2>Sale Details</h2>
+
+        <div class="form-container">
+            <p><strong>Sale ID:</strong> {{ sale.id }}</p>
+            <p><strong>Customer:</strong>
+                {% if sale.customer %}
+                    {{ sale.customer.first_name }} {{ sale.customer.last_name }}
+                {% else %}
+                    Walk-in Customer
+                {% endif %}
+            </p>
+
+            <p><strong>Payment Method:</strong> {{ sale.get_payment_method_display }}</p>
+            <p><strong>Total Amount:</strong> {{ sale.total_amount }} RWF</p>
+            <p><strong>Date:</strong> {{ sale.created_at }}</p>
+        </div>
+
+        <h3>Products Sold</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in sale.items.all %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unit_price }} RWF</td>
+                    <td>{% widthratio item.unit_price 1 item.quantity %} RWF</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No products found for this sale.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h3>Total: {{ sale.total_amount }} RWF</h3>
+
+        <br>
+        <a href="{% url 'sales' %}">Back to Sales</a>
+        <button onclick="window.print()">Print Receipt</button>
+
+    </main>
+</div>
+
+</body>
+</html>

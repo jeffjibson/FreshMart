@@ -1,0 +1,123 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Inventory Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="header">
+        <h1>FreshMart Supermarket Management System</h1>
+    </header>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <h2>FreshMart</h2>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'products' %}">Products</a>
+            <a href="{% url 'inventory' %}">Inventory</a>
+            <a href="#">Suppliers</a>
+            <a href="#">Customers</a>
+            <a href="#">Sales / POS</a>
+            <a href="#">Reports</a>
+            <a href="/admin/">Administration</a>
+        </aside>
+
+        <main class="main-content">
+
+            <div class="welcome">
+                <h2>Inventory Management</h2>
+                <p>Monitor and manage supermarket stock.</p>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Total Products</h3>
+                    <p>{{ inventories.count }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Low Stock Products</h3>
+                    <p>{{ low_stock_count }}</p>
+                </div>
+
+            </div>
+
+            <div class="card" style="margin-top: 30px;">
+
+                <h3>Available Stock</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Barcode</th>
+                                <th>Stock Quantity</th>
+                                <th>Reorder Level</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in inventories %}
+                            <tr>
+                                <td>{{ item.id }}</td>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.product.barcode }}</td>
+                                <td>{{ item.quantity_in_stock }}</td>
+                                <td>{{ item.reorder_level }}</td>
+
+                                <td>
+                                    {% if item.quantity_in_stock <= item.reorder_level %}
+                                        <strong style="color: red;">
+                                            Low Stock
+                                        </strong>
+                                    {% else %}
+                                        <strong style="color: green;">
+                                            In Stock
+                                        </strong>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'edit_inventory' item.id %}" class="submit-btn">
+                                        Edit
+                                    </a>
+
+                                    <a href="{% url 'delete_inventory' item.id %}" class="submit-btn">
+                                        Delete
+                                    </a>
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="7">
+                                    No inventory records available.
+                                </td>
+                            </tr>
+                            {% endfor %}
+
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

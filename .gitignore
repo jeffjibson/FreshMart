@@ -1,0 +1,46 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+ven/
+venv/
+backend/venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django files
+staticfiles/
+media/
+*.log
+
+# Database files
+*.sqlite3
+*.db
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Node dependencies and builds
+node_modules/
+dist/
+build/
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# SonarQube local files
+.scannerwork/
+
+# Local database backup
+backend/freshmart_backup.json

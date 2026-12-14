@@ -1,0 +1,72 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Reports</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>FreshMart Supermarket</h1>
+    </header>
+
+    <main class="main-content">
+
+        <h2>Sales Reports Dashboard</h2>
+        <p>Report Date: {{ today|date:"d F Y" }}</p>
+
+        <h3>Today's Sales Summary</h3>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Sales</h3>
+                <h2>{{ total_sales }} RWF</h2>
+            </div>
+
+            <div class="card">
+                <h3>Transactions</h3>
+                <h2>{{ total_transactions }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Products Sold</h3>
+                <h2>{{ total_items_sold }}</h2>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h3>Overall Sales Summary</h3>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <h2>{{ overall_sales }} RWF</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Transactions</h3>
+                <h2>{{ overall_transactions }}</h2>
+            </div>
+
+        </div>
+
+        <br>
+
+        <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Products Management</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+        }
+
+        .supplier-name {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .not-assigned {
+            color: #dc3545;
+        }
+
+        .action-link {
+            display: inline-block;
+            padding: 7px 12px;
+            margin: 2px;
+            text-decoration: none;
+            border-radius: 4px;
+            color: white;
+            background-color: #198754;
+        }
+
+        .delete-link {
+            background-color: #dc3545;
+        }
+
+        .add-link {
+            display: inline-block;
+            padding: 10px 15px;
+            background-color: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>FreshMart Supermarket Management System</h1>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>FreshMart</h2>
+
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="{% url 'inventory' %}">Inventory</a>
+        <a href="{% url 'suppliers' %}">Suppliers</a>
+        <a href="#">Customers</a>
+        <a href="#">Sales / POS</a>
+        <a href="#">Reports</a>
+        <a href="/admin/">Administration</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="welcome">
+            <h2>Product Management</h2>
+            <p>Manage supermarket products and their suppliers.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card">
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Products List</h3>
+
+                <a href="{% url 'add_product' %}" class="add-link">
+                    + Add New Product
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Barcode</th>
+                            <th>Supplier</th>
+                            <th>Price (RWF)</th>
+                            <th>Cost Price (RWF)</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+
+                        <tr>
+                            <td>{{ product.id }}</td>
+
+                            <td>{{ product.name }}</td>
+
+                            <td>{{ product.barcode }}</td>
+
+                            <td>
+                                {% if product.supplier %}
+                                    <span class="supplier-name">
+                                        {{ product.supplier.name }}
+                                    </span>
+                                {% else %}
+                                    <span class="not-assigned">
+                                        Not assigned
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ product.price }}</td>
+
+                            <td>{{ product.cost_price }}</td>
+
+                            <td>{{ product.quantity }}</td>
+
+                            <td>
+                                {% if product.expiry_date %}
+                                    {{ product.expiry_date|date:"Y-m-d" }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'edit_product' product.id %}"
+                                   class="action-link">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'delete_product' product.id %}"
+                                   class="action-link delete-link">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="9" style="text-align: center;">
+                                No products available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

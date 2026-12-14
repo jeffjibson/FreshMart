@@ -1,0 +1,91 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart - Edit Customer</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<header class="header">
+    <h1>FreshMart Supermarket Management System</h1>
+</header>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h2>FreshMart</h2>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'products' %}">Products</a>
+        <a href="{% url 'inventory' %}">Inventory</a>
+        <a href="{% url 'suppliers' %}">Suppliers</a>
+        <a href="{% url 'customers' %}">Customers</a>
+        <a href="#">Sales / POS</a>
+        <a href="#">Reports</a>
+        <a href="/admin/">Administration</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="welcome">
+            <h2>Edit Customer</h2>
+            <p>Update customer information.</p>
+        </div>
+
+        <div class="card">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>Loyalty Points</label>
+                    {{ form.loyalty_points }}
+                    {{ form.loyalty_points.errors }}
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Update Customer
+                </button>
+
+                <a href="{% url 'customers' %}" class="submit-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
