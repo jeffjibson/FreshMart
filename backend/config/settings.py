@@ -111,12 +111,17 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# Static files configuration
+STATIC_URL = '/static/'
+
 STATICFILES_DIRS = [
-    BASE_DIR.parent / 'frontend' / 'static',
+    BASE_DIR / 'frontend' / 'static',
 ]
 
-# Email
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+
+# Email configuration
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
