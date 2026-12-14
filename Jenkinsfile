@@ -1,11 +1,24 @@
+
 pipeline {
     agent any
+
+    environment {
+        COMPOSE_PROJECT_NAME = 'freshmart'
+    }
 
     stages {
         stage('Checkout') {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/jeffjibson/FreshMart.git'
+            }
+        }
+
+        stage('Prepare Environment') {
+            steps {
+                withCredentials([file(credentialsId: 'freshmart-env', variable: 'ENV_FILE')]) {
+                    bat 'copy /Y "%ENV_FILE%" .env'
+                }
             }
         }
 
@@ -36,6 +49,13 @@ pipeline {
     }
 
     post {
+        always {
+            script {
+                if (fileExists('.env')) {
+                    bat 'del /f /q .env'
+                }
+            }
+        }
         success {
             echo 'FreshMart deployment completed successfully!'
         }
