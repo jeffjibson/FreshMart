@@ -6,9 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>FreshMart - Dashboard</title>
-
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
@@ -16,7 +14,26 @@
 
     <!-- HEADER -->
     <header class="header">
+
         <h1>FreshMart Supermarket Management System</h1>
+
+        <!-- USER AND LOGOUT -->
+        <div class="header-user">
+
+            <span>
+                Logged in as:
+                <strong>{{ request.user.username }}</strong>
+            </span>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
     </header>
 
     <div class="container">
@@ -29,10 +46,10 @@
             <a href="/">Dashboard</a>
             <a href="{% url 'products' %}">Products</a>
             <a href="{% url 'inventory' %}">Inventory</a>
-           <a href="{% url 'suppliers' %}">Suppliers</a>
+            <a href="{% url 'suppliers' %}">Suppliers</a>
             <a href="{% url 'customers' %}">Customers</a>
             <a href="{% url 'sales' %}">Sales / POS</a>
-           <a href="{% url 'reports' %}">Reports</a>
+            <a href="{% url 'reports' %}">Reports</a>
             <a href="/admin/">Administration</a>
 
         </aside>
@@ -72,7 +89,7 @@
             </div>
 
             <!-- RECENT PRODUCTS -->
-            <div class="card" style="margin-top: 30px;">
+            <div class="card recent-products">
 
                 <h3>Recent Products</h3>
                 <p>Latest products added to FreshMart.</p>
@@ -80,7 +97,6 @@
                 <div class="table-container">
 
                     <table>
-
                         <thead>
                             <tr>
                                 <th>Product Name</th>
@@ -110,7 +126,6 @@
                             {% endfor %}
 
                         </tbody>
-
                     </table>
 
                 </div>

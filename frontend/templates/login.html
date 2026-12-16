@@ -1,0 +1,371 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreshMart Login</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #0b382c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-screen {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 580px;
+    display: grid;
+    grid-template-columns: 56% 44%;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+/* LEFT SIDE */
+.left-panel {
+    position: relative;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 30px;
+}
+
+.logo {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+    color: #174c3a;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+.art {
+    width: 85%;
+    height: 390px;
+    background: #579b89;
+    border-radius: 45% 40% 42% 38%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.art-inner {
+    width: 70%;
+    height: 65%;
+    border-radius: 40%;
+    background: #a9c8a9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.products-art {
+    font-size: clamp(30px, 5vw, 60px);
+    line-height: 1.5;
+}
+
+.art-inner p {
+    color: #174c3a;
+    font-weight: bold;
+}
+
+.bubble {
+    position: absolute;
+    background: #c5ddcb;
+    opacity: .8;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+}
+
+.b1 { top: 5%; left: 5%; }
+.b2 { top: 2%; right: 10%; width: 35px; height: 35px; }
+.b3 { bottom: 10%; right: 5%; width: 55px; height: 55px; }
+
+/* RIGHT SIDE */
+.right-panel {
+    background: #0b382c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* FORM CENTERED IN RIGHT PANEL */
+.login-box {
+    width: 100%;
+    max-width: 330px;
+    margin: auto;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: white;
+    font-size: 36px;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    color: #dce9e3;
+    margin: 0 0 8px 12px;
+    font-size: 16px;
+}
+
+.input-wrapper {
+    height: 48px;
+    background: #579b89;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    border: 2px solid transparent;
+}
+
+.input-wrapper:focus-within {
+    border-color: white;
+}
+
+.input-wrapper span {
+    font-size: 19px;
+    margin-right: 10px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.input-wrapper input::placeholder {
+    color: #e1eee8;
+}
+
+.show-password {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.login-button {
+    display: block;
+    width: 65%;
+    height: 45px;
+    margin: 30px auto 0;
+    border: none;
+    border-radius: 6px;
+    background: #579b89;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #70b39f;
+}
+
+.message {
+    background: #f8d7da;
+    color: #842029;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+.footer {
+    text-align: center;
+    color: #b8d1c6;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+@media(max-width: 700px) {
+    .login-screen {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel {
+        min-height: 260px;
+    }
+
+    .art {
+        height: 180px;
+        width: 75%;
+    }
+
+    .art-inner {
+        gap: 5px;
+    }
+
+    .products-art {
+        font-size: 30px;
+    }
+
+    .right-panel {
+        min-height: 430px;
+        padding: 35px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-screen">
+
+    <!-- LEFT ILLUSTRATION -->
+    <section class="left-panel">
+
+        <div class="logo">
+            🛒 FRESHMART
+            <small>SUPERMARKET</small>
+        </div>
+
+        <div class="art">
+
+            <div class="bubble b1"></div>
+            <div class="bubble b2"></div>
+            <div class="bubble b3"></div>
+
+            <div class="art-inner">
+                <p>FRESH PRODUCTS</p>
+                <div class="products-art">
+                    🥖 🥬 🥕 🍅
+                    <br>
+                    🥛 🍌 🍉 🧀
+                </div>
+                <p>Quality You Can Trust</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RIGHT LOGIN FORM -->
+    <section class="right-panel">
+
+        <div class="login-box">
+
+            <h1>LOGIN</h1>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+                        <span>👤</span>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span>🔒</span>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >SHOW</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    LOGIN
+                </button>
+
+            </form>
+
+            <div class="footer">
+                &copy; 2026 FreshMart. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById('password');
+    const button = document.querySelector('.show-password');
+
+    if (password.type === 'password') {
+        password.type = 'text';
+        button.textContent = 'HIDE';
+    } else {
+        password.type = 'password';
+        button.textContent = 'SHOW';
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: freshmart
+  labels:
+    app: freshmart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: freshmart
+  template:
+    metadata:
+      labels:
+        app: freshmart
+    spec:
+      containers:
+        - name: freshmart
+          image: freshmart-web:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: freshmart-secret

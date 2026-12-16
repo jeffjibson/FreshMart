@@ -1,3 +1,6 @@
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_not_required
+from django.views.decorators.http import require_POST
 from django.views.decorators.http import require_GET
 from suppliers.models import Supplier, SupplierOrder, SupplierOrderItem
 from django.db import transaction
@@ -638,4 +641,56 @@ def create_supplier_order(request):
             'products': products
         }
     )
+
+# ==========================================
+# USER AUTHENTICATION
+# ==========================================
+
+@login_not_required
+def login_view(request):
+
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None and user.is_active:
+
+            login(request, user)
+
+            messages.success(
+                request,
+                f'Welcome back, {user.username}!'
+            )
+
+            return redirect('dashboard')
+
+        messages.error(
+            request,
+            'Invalid username or password.'
+        )
+
+    return render(request, 'login.html')
+
+
+@require_POST
+def logout_view(request):
+
+    logout(request)
+
+    messages.success(
+        request,
+        'You have logged out successfully.'
+    )
+
+    return redirect('login')
 

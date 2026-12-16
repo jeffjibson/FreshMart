@@ -19,10 +19,60 @@ body {
     background: #198754;
     color: white;
     padding: 20px 30px;
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: relative;
 }
 
 .header h1 {
     font-size: 25px;
+    padding-right: 350px;
+}
+
+/* USERNAME AND LOGOUT - TOP RIGHT */
+
+.header-user {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.header-user span {
+    color: white;
+    font-size: 14px;
+}
+
+.header-user strong {
+    font-weight: bold;
+}
+
+.header-user form {
+    margin: 0;
+}
+
+.logout-button {
+    background: #dc3545;
+    color: white;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-button:hover {
+    background: #b02a37;
 }
 
 /* MAIN CONTAINER */
@@ -38,6 +88,7 @@ body {
     width: 240px;
     background: #1f2937;
     padding: 25px 15px;
+    flex-shrink: 0;
 }
 
 .sidebar h2 {
@@ -64,6 +115,7 @@ body {
 
 .main-content {
     flex: 1;
+    min-width: 0;
     padding: 30px;
 }
 
@@ -225,6 +277,22 @@ table tr:hover {
 
 @media (max-width: 700px) {
 
+    .header {
+        display: block;
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+        padding-right: 0;
+    }
+
+    .header-user {
+        position: static;
+        margin-top: 15px;
+        justify-content: space-between;
+    }
+
     .container {
         flex-direction: column;
     }
@@ -235,10 +303,6 @@ table tr:hover {
 
     .main-content {
         padding: 15px;
-    }
-
-    .header h1 {
-        font-size: 20px;
     }
 
     .table-container {
